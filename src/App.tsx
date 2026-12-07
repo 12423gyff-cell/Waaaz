@@ -4,6 +4,7 @@ import { CommandCenterModal, CommandTabId } from './components/CommandCenterModa
 import { GameHud } from './components/GameHud';
 import { InventoryModal } from './components/InventoryModal';
 import { PauseAndOutcomeModal } from './components/PauseAndOutcomeModal';
+import { OfflineIndicator } from './components/PWAInstallButton';
 import { SkillTreeModal } from './components/SkillTreeModal';
 import { TitleOverlay } from './components/TitleOverlay';
 import { soundEngine } from './game/soundEngine';
@@ -272,6 +273,8 @@ export default function App() {
       {activeModal === 'command' && (
         <CommandCenterModal initialTab={commandTab} onClose={closeOverlay} />
       )}
+
+      <OfflineIndicator />
     </div>
   );
 }

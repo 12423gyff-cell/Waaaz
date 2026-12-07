@@ -1,0 +1,89 @@
+name: Build & Publish Android APK
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android-apk:
+    name: Build Voxel Fury Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 21 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build production web bundle
+        run: npm run build
+
+      - name: Initialize and sync Capacitor Android project
+        run: |
+          if [ ! -d "android" ]; then
+            npx cap add android
+          fi
+          npx cap sync android
+
+      - name: Configure landscape gaming mode & launcher icons
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if ! grep -q "screenOrientation" "$MANIFEST"; then
+            sed -i 's/android:name=".MainActivity"/android:name=".MainActivity" android:screenOrientation="sensorLandscape" android:hardwareAccelerated="true"/' "$MANIFEST"
+          fi
+          for DIR in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            mkdir -p "android/app/src/main/res/$DIR"
+            cp public/pwa-512x512.png "android/app/src/main/res/$DIR/ic_launcher.png"
+            cp public/pwa-maskable-512x512.png "android/app/src/main/res/$DIR/ic_launcher_round.png"
+            cp public/pwa-512x512.png "android/app/src/main/res/$DIR/ic_launcher_foreground.png"
+          done
+
+      - name: Build installable Android APK (Gradle)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Prepare APK artifact
+        run: |
+          mkdir -p release-apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk release-apk/VoxelFury-NextGen.apk
+          ls -lh release-apk/VoxelFury-NextGen.apk
+
+      - name: Upload APK build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoxelFury-NextGen-APK
+          path: release-apk/VoxelFury-NextGen.apk
+          retention-days: 90
+
+      - name: Publish downloadable APK on GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-apk
+          name: Voxel Fury Next-Gen — Android APK
+          body: |
+            ## Voxel Fury: Next-Gen Edition (Android APK)
+            Download **VoxelFury-NextGen.apk** directly from the Assets section below and install it on your Android device (Android 8.0+, WebGL2 hardware acceleration).
+          files: release-apk/VoxelFury-NextGen.apk
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

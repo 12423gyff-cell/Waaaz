@@ -1,5 +1,6 @@
 import React from 'react';
 import { Globe, Play, Radio } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface TitleOverlayProps {
   bestScore: number;
@@ -22,6 +23,11 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
           'linear-gradient(105deg, rgba(8,12,18,0.82) 0%, rgba(8,12,18,0.44) 42%, rgba(8,12,18,0.08) 72%, rgba(8,12,18,0.52) 100%)',
       }}
     >
+      {/* Compact top-right Mobile / Android APK Install action */}
+      <div className="fixed top-4 right-4 sm:top-6 sm:right-6 pointer-events-auto z-30">
+        <PWAInstallButton compact />
+      </div>
+
       {/* Left-third asymmetric tactical title lockup over calm negative space */}
       <div className="max-w-lg mt-6 sm:mt-12 pointer-events-auto">
         {/* Custom inline SVG VOXEL FURY Emblem */}

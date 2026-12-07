@@ -2,6 +2,7 @@ import React from 'react';
 import { Award, Home, Play, RotateCcw, Save, Sliders } from 'lucide-react';
 import { QualityPreset } from '../data/gameBalanceConfig';
 import { HudSnapshot } from '../game/voxelWorldScene';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface PauseAndOutcomeModalProps {
   hud: HudSnapshot;
@@ -156,6 +157,7 @@ export const PauseAndOutcomeModal: React.FC<PauseAndOutcomeModalProps> = ({
               >
                 <Save className="w-4 h-4" /> Save World Delta
               </button>
+              <PWAInstallButton />
             </>
           ) : (
             <button
