@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "sequences": {
+    "cold_open_intro": {
+      "durationSec": 6.5,
+      "skippable": true,
+      "letterboxPct": 10,
+      "playerInvulnerable": true,
+      "slowMo": 1.0,
+      "subtitle": {
+        "ar": "اليوم 47 بعد الانهيار — الغابات الصنوبرية",
+        "en": "Day 47 Post-Collapse — Pinewood Sector"
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "offset": [
+            0,
+            -0.9,
+            0.2
+          ],
+          "pitch": -0.35,
+          "yawOffset": -0.4,
+          "fov": 62
+        },
+        {
+          "t": 2.5,
+          "offset": [
+            0,
+            -0.3,
+            0.0
+          ],
+          "pitch": 0.05,
+          "yawOffset": 0.25,
+          "fov": 70
+        },
+        {
+          "t": 5.0,
+          "offset": [
+            0,
+            0.0,
+            0.0
+          ],
+          "pitch": 0.0,
+          "yawOffset": 0.0,
+          "fov": 78
+        }
+      ]
+    },
+    "boss_reveal_breaker": {
+      "durationSec": 3.8,
+      "skippable": true,
+      "letterboxPct": 12,
+      "playerInvulnerable": true,
+      "slowMo": 0.35,
+      "focusTarget": "active_boss",
+      "subtitle": {
+        "ar": "المُحطِّم — يمزّق التحصينات بضربة واحدة",
+        "en": "THE BREAKER — Siege Juggernaut"
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "distance": 5.5,
+          "height": 1.2,
+          "fov": 65
+        },
+        {
+          "t": 2.2,
+          "distance": 3.2,
+          "height": 1.8,
+          "fov": 52
+        },
+        {
+          "t": 3.8,
+          "blendToPlayer": true,
+          "fov": 78
+        }
+      ]
+    },
+    "boss_reveal_stalker": {
+      "durationSec": 3.5,
+      "skippable": true,
+      "letterboxPct": 12,
+      "playerInvulnerable": true,
+      "slowMo": 0.45,
+      "focusTarget": "active_boss",
+      "subtitle": {
+        "ar": "المُتربّص — شبح الحجر الصحي",
+        "en": "THE STALKER — Phantom of the Dark"
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "distance": 4.2,
+          "height": 0.8,
+          "fov": 60
+        },
+        {
+          "t": 2.0,
+          "distance": 2.6,
+          "height": 1.1,
+          "fov": 50
+        },
+        {
+          "t": 3.5,
+          "blendToPlayer": true,
+          "fov": 78
+        }
+      ]
+    },
+    "boss_reveal_colossus": {
+      "durationSec": 4.8,
+      "skippable": true,
+      "letterboxPct": 14,
+      "playerInvulnerable": true,
+      "slowMo": 0.3,
+      "focusTarget": "active_boss",
+      "subtitle": {
+        "ar": "العملاق القِمّي — المشروع صفر (Subject-00)",
+        "en": "APEX COLOSSUS — Subject-00"
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "distance": 9.0,
+          "height": 1.0,
+          "fov": 68
+        },
+        {
+          "t": 2.8,
+          "distance": 5.5,
+          "height": 3.2,
+          "fov": 54
+        },
+        {
+          "t": 4.8,
+          "blendToPlayer": true,
+          "fov": 78
+        }
+      ]
+    },
+    "poi_generator_surge": {
+      "durationSec": 2.8,
+      "skippable": true,
+      "letterboxPct": 8,
+      "playerInvulnerable": true,
+      "slowMo": 0.8,
+      "subtitle": {
+        "ar": "المولّد يعمل — استعد للموجة الدفاعية!",
+        "en": "Generator Online — Brace for Horde!"
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "offset": [
+            0,
+            0.1,
+            0
+          ],
+          "fov": 74
+        },
+        {
+          "t": 1.6,
+          "offset": [
+            0,
+            0.2,
+            -0.3
+          ],
+          "fov": 68
+        },
+        {
+          "t": 2.8,
+          "blendToPlayer": true,
+          "fov": 78
+        }
+      ]
+    },
+    "act_finale_ending": {
+      "durationSec": 7.0,
+      "skippable": false,
+      "letterboxPct": 15,
+      "playerInvulnerable": true,
+      "slowMo": 0.6,
+      "subtitle": {
+        "ar": "انتهى القمر الدموي... وبزغ فجر جديد فوق الفوكسل.",
+        "en": "The Blood Moon fades... a new dawn breaks."
+      },
+      "keyframes": [
+        {
+          "t": 0.0,
+          "offset": [
+            0,
+            0.4,
+            0
+          ],
+          "pitch": 0.1,
+          "fov": 72
+        },
+        {
+          "t": 4.0,
+          "offset": [
+            0,
+            4.5,
+            -6.0
+          ],
+          "pitch": 0.25,
+          "fov": 64
+        },
+        {
+          "t": 7.0,
+          "offset": [
+            0,
+            9.0,
+            -12.0
+          ],
+          "pitch": 0.3,
+          "fov": 58
+        }
+      ]
+    }
+  }
+}

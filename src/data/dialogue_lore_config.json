@@ -1,0 +1,518 @@
+{
+  "version": 2,
+  "speakers": {
+    "player": {
+      "name": {
+        "ar": "الناجي (أنت)",
+        "en": "Survivor (You)"
+      },
+      "color": "#38BDF8"
+    },
+    "layla": {
+      "name": {
+        "ar": "د. ليلى (اللاسلكي)",
+        "en": "Dr. Layla (Radio)"
+      },
+      "color": "#22C55E"
+    },
+    "tariq": {
+      "name": {
+        "ar": "طارق (مهندس القاعدة)",
+        "en": "Tariq (Base Engineer)"
+      },
+      "color": "#F59E0B"
+    },
+    "system": {
+      "name": {
+        "ar": "سجل المرفق",
+        "en": "Facility Log"
+      },
+      "color": "#A855F7"
+    }
+  },
+  "radioComms": {
+    "radio_act1_wakeup": {
+      "interruptible": true,
+      "resumeLine": {
+        "ar": "أنت بخير؟ تنفّس... كما كنت أقول قبل الهجوم:",
+        "en": "Still breathing? Good... as I was saying:"
+      },
+      "lines": [
+        {
+          "speaker": "layla",
+          "duration": 4.2,
+          "ar": "هل تسمعني؟ أي شخص على الموجة 14... برج الصنوبر انقطع منذ ساعتين!",
+          "en": "Copy? Anyone on channel 14... Pinewood tower went dark two hours ago!"
+        },
+        {
+          "speaker": "player",
+          "duration": 3.0,
+          "ar": "الإشارة متقطعة... أنا حي. أحتاج لسلاح ومصباح قبل الغروب.",
+          "en": "Signal's breaking up... I'm alive. Need a weapon and light before dark."
+        },
+        {
+          "speaker": "layla",
+          "duration": 4.5,
+          "ar": "تحرّك نحو محطة الوقود، لكن احذر مضخات البنزين؛ صوت انفجار واحد سيجمع الغابة كلها.",
+          "en": "Push toward the Gas Station, watch the fuel pumps—one blast will wake the whole forest."
+        }
+      ]
+    },
+    "radio_act2_police": {
+      "interruptible": true,
+      "resumeLine": {
+        "ar": "أحسنت في صدّهم! أعود لمسار المركز:",
+        "en": "Nice hold! Back to the outpost route:"
+      },
+      "lines": [
+        {
+          "speaker": "layla",
+          "duration": 4.5,
+          "ar": "الضواحي تضاعف الصدى الصوتي. استعمل الانحناء والباركور فوق الشاحنات لتصل لسطح مركز الشرطة.",
+          "en": "Urban concrete amplifies sound. Crouch and mantle the overturned truck to reach the police roof."
+        },
+        {
+          "speaker": "tariq",
+          "duration": 4.2,
+          "ar": "انتبه للسجّان في القبو... درعه يصد الرصاص، اكسر توازنه بمطرقة أو سلك صاعق!",
+          "en": "Watch out for The Warden downstairs—his riot shield stops bullets. Break his posture or shock him!"
+        }
+      ]
+    },
+    "radio_act3_quarry": {
+      "interruptible": true,
+      "resumeLine": {
+        "ar": "حافظ على هدوئك ولا تطلق النار قرب الغاز:",
+        "en": "Stay sharp and keep sparks away from the gas:"
+      },
+      "lines": [
+        {
+          "speaker": "tariq",
+          "duration": 4.5,
+          "ar": "جيوب الغاز في المنجم تشتعل بأول رصاصة. القوس المركّب والقتال القريب هما تذكرة نجاتك هنا.",
+          "en": "Gas pockets in the mine ignite on gunfire. Use the compound bow and melee here."
+        }
+      ]
+    },
+    "radio_act4_clinic": {
+      "interruptible": true,
+      "resumeLine": {
+        "ar": "الضباب يبتلع الإشارة... ابقَ قريباً من الضوء:",
+        "en": "Fog's eating the signal... stay in the light:"
+      },
+      "lines": [
+        {
+          "speaker": "layla",
+          "duration": 4.8,
+          "ar": "مستشفى الحجر الصحي مظلم ومليء بالمتربصين. وجّه الكشاف مباشرة نحو وجوههم ليرتدّوا، وراقب بطاريتك.",
+          "en": "The Quarantine Clinic is crawling with Stalkers. Shine your flashlight directly at them to force a flinch, and watch your battery."
+        }
+      ]
+    },
+    "radio_act5_bunker": {
+      "interruptible": true,
+      "resumeLine": {
+        "ar": "القمر الدموي يرتفع... جهّز الفخاخ:",
+        "en": "Blood Moon rising... arm the killbox:"
+      },
+      "lines": [
+        {
+          "speaker": "layla",
+          "duration": 5.0,
+          "ar": "الملجأ صفر أمامك. ابنِ ممراً قاتلاً بالفخاخ قبل تشغيل المحطات الثلاث؛ العملاق القمّي لن يتركك تمر بسهولة.",
+          "en": "Bunker Zero is ahead. Build a Killbox funnel before powering the three nodes—Subject-00 won't let you walk out."
+        }
+      ]
+    }
+  },
+  "dialogueTrees": {
+    "tariq_camp_talk": {
+      "startNode": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "tariq",
+          "text": {
+            "ar": "بقيتَ حياً لليلة أخرى! هل تحتاج لمخططات فخاخ جديدة أم تريد معرفة نقطة ضعف المُحطِّم؟",
+            "en": "Made it through another night! Need trap blueprints or intel on Breakers?"
+          },
+          "choices": [
+            {
+              "label": {
+                "ar": "أخبرني كيف أوقف المُحطِّم (Breaker)",
+                "en": "How do I stop Breakers?"
+              },
+              "next": "n_breaker"
+            },
+            {
+              "label": {
+                "ar": "سأساعدك في تحصين المخيم مقابل خصم",
+                "en": "I'll help fortify camp for a discount"
+              },
+              "next": "n_deal",
+              "effect": {
+                "grantQuest": "side_killbox_engineer"
+              }
+            },
+            {
+              "label": {
+                "ar": "لا وقت الآن، سأعود للقتال",
+                "en": "No time, heading back out"
+              },
+              "next": null
+            }
+          ]
+        },
+        "n_breaker": {
+          "speaker": "tariq",
+          "text": {
+            "ar": "استدرجه ليرتطم بخرسانة مسلحة أو لغم تقارب. سيلهث لثانية ونصف وظهره مكشوف—عندها وجّه له ضربة ثقيلة أو إنهاء.",
+            "en": "Bait its bull charge into reinforced concrete or a proximity mine. It pants for 1.4s with its back exposed—punish it."
+          },
+          "choices": [
+            {
+              "label": {
+                "ar": "مفهوم، شكراً طارق",
+                "en": "Got it, thanks Tariq"
+              },
+              "next": null
+            }
+          ]
+        },
+        "n_deal": {
+          "speaker": "tariq",
+          "text": {
+            "ar": "اتفقنا! صفِّ 15 منهم بالفخاخ وسأمنحك خصماً دائماً ومعدات ثقيلة.",
+            "en": "Deal! Score 15 trap kills and I'll hook you up with heavy hardware."
+          },
+          "choices": [
+            {
+              "label": {
+                "ar": "اعتبر الأمر منتهياً",
+                "en": "Consider it done"
+              },
+              "next": null
+            }
+          ]
+        }
+      }
+    },
+    "finale_decision": {
+      "startNode": "f1",
+      "nodes": {
+        "f1": {
+          "speaker": "layla",
+          "text": {
+            "ar": "العملاق القمّي سقط! خوادم المصل متصلة بالمفاعل: إن فجّرنا الملجأ سنمحو السلالة نهائياً، وإن أنقذنا الخوادم فقد نجد علاجاً للمستوطنات لكن مع خطر التسرب.",
+            "en": "Subject-00 is down! The serum servers are wired to the reactor: purge the bunker forever, or extract the cure data and risk containment."
+          },
+          "choices": [
+            {
+              "label": {
+                "ar": "[نهاية الفجر] استخراج بيانات المصل وإنقاذ المستوطنات",
+                "en": "[Dawn Ending] Extract the serum data to save the settlements"
+              },
+              "next": null,
+              "effect": {
+                "triggerEnding": "ending_cure"
+              }
+            },
+            {
+              "label": {
+                "ar": "[نهاية التطهير] تفجير الملجأ صفر ومحو السلالة للأبد",
+                "en": "[Purge Ending] Detonate Bunker Zero and erase the strain"
+              },
+              "next": null,
+              "effect": {
+                "triggerEnding": "ending_purge"
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "barks": {
+    "low_ammo": [
+      {
+        "ar": "الذخيرة على وشك النفاد... حان وقت السلاح اليدوي!",
+        "en": "Running dry—switching to melee!"
+      },
+      {
+        "ar": "آخر مخزن! لا تُهدر رصاصة.",
+        "en": "Last mag! Make every shot count."
+      }
+    ],
+    "perfect_parry": [
+      {
+        "ar": "في التوقيت المثالي!",
+        "en": "Perfect timing!"
+      },
+      {
+        "ar": "توازنه انكسر—الآن!",
+        "en": "Posture broken—now!"
+      }
+    ],
+    "battery_low": [
+      {
+        "ar": "الكشاف يضعف... أحتاج بطارية أو إطفاءه ليشحن.",
+        "en": "Flashlight's dying... need a battery or crank-charge."
+      }
+    ],
+    "stalker_near": [
+      {
+        "ar": "هناك شيء يزحف في الظلام... شغّل الضوء!",
+        "en": "Something's crawling in the dark... get light on it!"
+      }
+    ],
+    "blood_moon": [
+      {
+        "ar": "السماء تحمرّ... القمر الدموي بدأ! تمسك بموقعك!",
+        "en": "Sky's turning crimson... Blood Moon! Hold the line!"
+      }
+    ]
+  },
+  "bestiary": {
+    "walker": {
+      "name": {
+        "ar": "الهائم (Walker)",
+        "en": "Walker"
+      },
+      "title": {
+        "ar": "بقايا المدينة",
+        "en": "Remnants of the City"
+      },
+      "lore": {
+        "ar": "مدنيون تعرّضوا للعدوى الأولية عبر المياه الملوثة. تحتفظ أجسادهم ببقايا ذاكرة عضلية تجذبهم نحو الأضواء والأبواب المألوفة.",
+        "en": "Civilians exposed to the initial waterborne outbreak. Residual muscle memory draws them toward lights and familiar doorways."
+      },
+      "tactics": {
+        "ar": "يسهل صدّ هجماته بـ Perfect Parry؛ استهدف الساق لإبطائه أو الرأس لحسم سريع.",
+        "en": "Telegraphed swings are ideal for Perfect Parries; sweep legs to cripple."
+      },
+      "animationProfile": {
+        "gait": "asymmetric_limp",
+        "lungeTelegraphSec": 0.45,
+        "canCrawl": true
+      }
+    },
+    "sprinter": {
+      "name": {
+        "ar": "العدّاء (Sprinter)",
+        "en": "Sprinter"
+      },
+      "title": {
+        "ar": "المُصاب الحديث",
+        "en": "Freshly Turned"
+      },
+      "lore": {
+        "ar": "رياضيون ومسعفون أصيبوا بجرعة مركزة من السلالة السريعة؛ تدفّق الأدرينالين المستمر يمنحهم سرعة قاتلة وقدرة تسلق فائقة.",
+        "en": "Athletes and first responders struck by an acute strain; relentless adrenaline drives ferocious sprints and 2-block vaults."
+      },
+      "tactics": {
+        "ar": "فخ الأشواك يبطله فوراً، وصدّ قفزته (Parry) يكسر توازنه بضربة واحدة.",
+        "en": "Spikes neutralize its speed; parrying its lunge triggers an instant stagger."
+      },
+      "animationProfile": {
+        "gait": "forward_hunch_zigzag",
+        "lungeTelegraphSec": 0.3,
+        "canCrawl": true
+      }
+    },
+    "spitter": {
+      "name": {
+        "ar": "الباصق (Spitter)",
+        "en": "Spitter"
+      },
+      "title": {
+        "ar": "المُشوَّه الكيميائي",
+        "en": "Chemical Aberration"
+      },
+      "lore": {
+        "ar": "عمال مناجم ومصافي تفاعلت العدوى في رئاتهم مع أبخرة الكبريت لتشكّل غدداً حمضية متوهجة في العنق.",
+        "en": "Refinery workers whose lungs mutated with sulfur fumes, forming bioluminescent acid sacs."
+      },
+      "tactics": {
+        "ar": "اقنص الغدة المتوهجة في عنقه أثناء التمهيد (0.7s) لإلغاء البصقة وتفجيره عن بُعد.",
+        "en": "Snipe its glowing throat during the 0.7s telegraph to interrupt and burst it safely."
+      },
+      "animationProfile": {
+        "gait": "skitter_retreat",
+        "lungeTelegraphSec": 0.7,
+        "canCrawl": false
+      }
+    },
+    "breaker": {
+      "name": {
+        "ar": "المُحطِّم (Breaker)",
+        "en": "Breaker"
+      },
+      "title": {
+        "ar": "درع الإنقاذ المُلتحم",
+        "en": "Fused Riot Juggernaut"
+      },
+      "lore": {
+        "ar": "رجال إطفاء وعمال هدم التحمت دروعهم وأسمنتهم المسلح مع تضخم عظمي هائل؛ يهشم الجدران لفتح الطريق للحشد.",
+        "en": "Firefighters and demolition crews fused with armor plating and dense bone growth; built to breach fortifications."
+      },
+      "tactics": {
+        "ar": "راوغ شحنة الاندفاع (Dodge) واضرب ظهره المكشوف خلال نافذة اللهاث (1.4s) أو استعمل لغم التقارب.",
+        "en": "Dodge its bull charge and punish its exposed back during the 1.4s recovery pant."
+      },
+      "animationProfile": {
+        "gait": "heavy_groundshake",
+        "lungeTelegraphSec": 0.85,
+        "canCrawl": false
+      }
+    },
+    "stalker": {
+      "name": {
+        "ar": "المُتربّص (Stalker)",
+        "en": "Stalker"
+      },
+      "title": {
+        "ar": "شبح الحجر الصحي",
+        "en": "Phantom of the Clinic"
+      },
+      "lore": {
+        "ar": "مرضى عُزلوا في الأقبية المظلمة لأشهر حتى تكيّفت أبصارهم مع العتمة الكاملة وتحوّلت أصواتهم لهمسٍ يسبق الكمين.",
+        "en": "Quarantine patients sealed in dark basements until their eyes adapted to pitch darkness and their voices withered to whispers."
+      },
+      "tactics": {
+        "ar": "الكشاف المباشر أو قاذف اللهب يُربكه فوراً ويكشفه؛ تجنّب ترك ظهرك للظلال.",
+        "en": "Direct flashlight beams or flame jets cause immediate flinch; never leave your back to dark corners."
+      },
+      "animationProfile": {
+        "gait": "quadruped_stealth",
+        "lungeTelegraphSec": 0.35,
+        "canCrawl": true
+      }
+    },
+    "apex_colossus": {
+      "name": {
+        "ar": "العملاق القِمّي (Apex Colossus)",
+        "en": "Apex Colossus — Subject-00"
+      },
+      "title": {
+        "ar": "المشروع صفر",
+        "en": "Project Zero"
+      },
+      "lore": {
+        "ar": "ثمرة التجارب العسكرية الفاشلة في الملجأ تحت الأرض؛ كائن مركب يجمع صلابة الفوكسل المعدني بوعي افتراسي يقود الحشد.",
+        "en": "The failed military apex bio-weapon of Bunker Zero; metallic voxel armor fused with a pack-commanding intelligence."
+      },
+      "tactics": {
+        "ar": "ثلاث مراحل قتالية: حطّم درعه (300 Posture)، صمد أمام صيحة استدعاء العدائين، ونفّذ Finisher في قلبه المتوهج لسحب 25% HP.",
+        "en": "3 phases: shatter its 300-posture armor, survive the Sprinter howl, and land Finishers on its glowing core for 25% HP chunks."
+      },
+      "animationProfile": {
+        "gait": "titan_slam",
+        "lungeTelegraphSec": 1.0,
+        "canCrawl": false
+      }
+    },
+    "the_warden": {
+      "name": {
+        "ar": "السجّان (The Warden)",
+        "en": "The Warden"
+      },
+      "title": {
+        "ar": "زعيم فرعي — مركز الشرطة",
+        "en": "Mini-Boss — Police Outpost"
+      },
+      "lore": {
+        "ar": "قائد وحدة الشغب الذي أقفل القبو على نفسه لحماية الأسلحة حتى تحوّل ودرعه الفولاذي ما زال مقيداً بذراعه.",
+        "en": "Riot commander who sealed himself inside the armory until he turned, shield still bolted to his forearm."
+      },
+      "tactics": {
+        "ar": "درعه يمتص 85% من الطلقات الأمامية؛ اكسر توازنه بسلك الصعق أو الضربات الثقيلة.",
+        "en": "Front shield blocks 85% gunfire; use shock wires or heavy posture breaks."
+      }
+    },
+    "the_hazmat_foreman": {
+      "name": {
+        "ar": "الكيميائي (The Hazmat Foreman)",
+        "en": "The Hazmat Foreman"
+      },
+      "title": {
+        "ar": "زعيم فرعي — منجم الكبريت",
+        "en": "Mini-Boss — Quarry Mine"
+      },
+      "lore": {
+        "ar": "مشرف المصفاة الذي بقي لإغلاق صمامات الغاز؛ خزان الضغط على ظهره ما زال مملوءاً بالكبريت السائل.",
+        "en": "Refinery foreman who stayed behind to seal the valves; the pressurized tank on his back is volatile."
+      },
+      "tactics": {
+        "ar": "التفّ خلفه أو استعمل السهم لإصابة الخزان على ظهره وإحداث انفجار مدمر.",
+        "en": "Flank or shoot the dorsal tank with a bow to trigger a massive burst."
+      }
+    },
+    "the_siren": {
+      "name": {
+        "ar": "المنادية (The Siren)",
+        "en": "The Siren"
+      },
+      "title": {
+        "ar": "زعيم فرعي — مستشفى الحجر الصحي",
+        "en": "Mini-Boss — Quarantine Clinic"
+      },
+      "lore": {
+        "ar": "ممرضة طوارئ كانت تصرخ عبر مكبر الصوت لإخلاء العنبر؛ صرختها المتحورة ترفع التوتر فوراً وتستدعي المتربصين.",
+        "en": "ER nurse who shouted evacuation orders until the strain mutated her vocal cords into a horde beacon."
+      },
+      "tactics": {
+        "ar": "أوقف صرختها خلال 1.2 ثانية بضربة رأس أو قاطعة وإلا سترتفع قيمة Menace بـ +30.",
+        "en": "Interrupt her 1.2s scream telegraph with a headshot or melee stagger to prevent +30 Menace."
+      }
+    }
+  },
+  "loreNotes": [
+    {
+      "id": "note_watchtower_01",
+      "poi": "pinewood",
+      "title": {
+        "ar": "مذكرة الحارس #01 — الليلة الأولى",
+        "en": "Watchman Note #01 — Night One"
+      },
+      "body": {
+        "ar": "انقطعت الكهرباء عن المحطة عند الفجر. تركتُ الكشاف وبطارية احتياطية فوق الصندوق. إن سمعت خطوات سريعة بين الأشجار فلا تركض عشوائياً—انتظر قفزته واصدده في اللحظة الأخيرة.",
+        "en": "Power died at dawn. Left the flashlight and a spare battery on the crate. If you hear fast footsteps in the pines, don't panic—wait for the lunge and parry."
+      }
+    },
+    {
+      "id": "note_police_02",
+      "poi": "police_outpost",
+      "title": {
+        "ar": "تقرير النقيب — غرفة الأسلحة",
+        "en": "Captain's Log — Armory Seal"
+      },
+      "body": {
+        "ar": "السجّان أقفل القبو من الداخل. المولّد يعمل 15 ثانية قبل أن يفتح القفل الكهرومغناطيسي، لكن ضجيجه سيُشعل الحي كله. نصبنا طريق تسلّق من الشاحنة المقلوبة للسطح.",
+        "en": "The Warden locked the basement from inside. The generator takes 15 seconds to trip the maglock, and the noise will draw the whole block. Use the overturned truck to mantle the roof."
+      }
+    },
+    {
+      "id": "note_clinic_03",
+      "poi": "quarantine_clinic",
+      "title": {
+        "ar": "ملاحظة د. ليلى — حساسية الضوء",
+        "en": "Dr. Layla's Memo — Photophobia"
+      },
+      "body": {
+        "ar": "مرضى القبو السفلي (المتربصون) يفرّون من الضوء المباشر والنار. بطاقة غرفة العمليات ما زالت في المشرحة... ولا تمشِ على الزجاج المكسور دون انحناء.",
+        "en": "Lower-ward patients (Stalkers) recoil from direct light and fire. The OR keycard is still in the morgue—crouch over broken glass."
+      }
+    },
+    {
+      "id": "note_project_zero_04",
+      "poi": "quarry_mine",
+      "title": {
+        "ar": "ملف سري — المشروع صفر (Subject-00)",
+        "en": "Classified — Project Zero (Subject-00)"
+      },
+      "body": {
+        "ar": "تم نقل العينة الرئيسية إلى الملجأ تحت الأرض في القمم الجليدية. الدرع الفوكسلي للعينة يقاوم الرصاص الخفيف؛ وحده الصعق أو المطارق الثقيلة يكسر توازنها.",
+        "en": "Primary specimen relocated to the Frostpeak Subterranean Bunker. Metallic armor shrugs off light fire—use shock traps or heavy hammers to break its posture."
+      }
+    }
+  ]
+}

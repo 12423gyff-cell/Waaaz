@@ -1,0 +1,494 @@
+{
+  "version": 2,
+  "defaultLanguage": "ar",
+  "acts": [
+    {
+      "id": "act_1",
+      "biome": "pinewood",
+      "poi": "gas_station",
+      "title": {
+        "ar": "الفصل 1: الصمت المكسور",
+        "en": "Act I: Broken Silence"
+      },
+      "summary": {
+        "ar": "استعد وعيك في برج الحراسة، أمّن الكشاف والسلاح، شيّد خط دفاعك الأول، وشغّل برج الاتصال في محطة الوقود.",
+        "en": "Regain consciousness at the watchtower, secure your flashlight and weapon, fortify a shelter, and activate the relay at the Gas Station."
+      },
+      "introCinematic": "cold_open_intro",
+      "radioOnStart": "radio_act1_wakeup",
+      "objectives": [
+        {
+          "id": "a1_gear",
+          "type": "pickup_or_equip",
+          "target": "flashlight_and_melee",
+          "count": 1,
+          "label": {
+            "ar": "التقط الكشاف والسلاح اليدوي من البرج",
+            "en": "Grab the flashlight and melee weapon"
+          }
+        },
+        {
+          "id": "a1_note",
+          "type": "read_note",
+          "target": "note_watchtower_01",
+          "count": 1,
+          "label": {
+            "ar": "اقرأ مذكرة الحارس لمعرفة رمز البوابة",
+            "en": "Read the watchman's note for the gate clue"
+          }
+        },
+        {
+          "id": "a1_fortify",
+          "type": "place_blocks",
+          "target": "any_solid",
+          "count": 12,
+          "label": {
+            "ar": "حصّن موقعك بـ 12 مكعب فوكسل",
+            "en": "Fortify your position with 12 voxel blocks"
+          }
+        },
+        {
+          "id": "a1_gas",
+          "type": "reach_poi_and_activate",
+          "target": "gas_station",
+          "count": 1,
+          "label": {
+            "ar": "شغّل برج الإرسال في محطة الوقود واصمد للموجة الأولى",
+            "en": "Activate the Gas Station relay and survive the ambush"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 350,
+        "items": [
+          {
+            "id": "pistol_9mm",
+            "rarity": "uncommon",
+            "qty": 1
+          },
+          {
+            "id": "ammo_9mm",
+            "qty": 30
+          },
+          {
+            "id": "med_stim",
+            "qty": 2
+          }
+        ]
+      },
+      "nextAct": "act_2"
+    },
+    {
+      "id": "act_2",
+      "biome": "ruined_urban",
+      "poi": "police_outpost",
+      "title": {
+        "ar": "الفصل 2: صدى الشوارع",
+        "en": "Act II: Echoes of the Streets"
+      },
+      "summary": {
+        "ar": "تسلّل عبر الضواحي المنهارة إلى مركز الشرطة، تغلّب على السجّان، وشغّل مولّد القبو لفتح غرفة الأسلحة وخريطة الحجر الصحي.",
+        "en": "Infiltrate the Ruined Urban sector to reach the Police Outpost, defeat The Warden, and power the basement generator."
+      },
+      "introCinematic": "poi_generator_surge",
+      "radioOnStart": "radio_act2_police",
+      "miniBoss": "the_warden",
+      "objectives": [
+        {
+          "id": "a2_reach",
+          "type": "reach_poi",
+          "target": "police_outpost",
+          "count": 1,
+          "label": {
+            "ar": "تسلّل إلى مركز الشرطة دون إثارة الحشد",
+            "en": "Reach the Police Outpost"
+          }
+        },
+        {
+          "id": "a2_warden",
+          "type": "defeat_miniboss",
+          "target": "the_warden",
+          "count": 1,
+          "label": {
+            "ar": "اكسر توازن السجّان (The Warden) وتغلّب عليه",
+            "en": "Break The Warden's posture and defeat him"
+          }
+        },
+        {
+          "id": "a2_gen",
+          "type": "defend_generator",
+          "target": "police_basement_gen",
+          "durationSec": 15,
+          "label": {
+            "ar": "شغّل مولّد القبو واصمد 15 ثانية",
+            "en": "Run the basement generator and hold for 15s"
+          }
+        },
+        {
+          "id": "a2_armory",
+          "type": "loot_quest_item",
+          "target": "quarantine_map",
+          "count": 1,
+          "label": {
+            "ar": "استخرج خريطة مستشفى الحجر من غرفة الأسلحة",
+            "en": "Retrieve the Quarantine Clinic map from the armory"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 600,
+        "items": [
+          {
+            "id": "carbine",
+            "rarity": "rare",
+            "qty": 1
+          },
+          {
+            "id": "ammo_556",
+            "qty": 45
+          },
+          {
+            "id": "shock_wire",
+            "qty": 2
+          }
+        ]
+      },
+      "nextAct": "act_3"
+    },
+    {
+      "id": "act_3",
+      "biome": "scorched_badlands",
+      "poi": "quarry_mine",
+      "title": {
+        "ar": "الفصل 3: نار تحت الرماد",
+        "en": "Act III: Fire Beneath the Ash"
+      },
+      "summary": {
+        "ar": "تجاوز الإجهاد الحراري في الصحراء المحروقة، اقتحم منجم الكبريت باستخدام القوس والقتال القريب لتفادي انفجار الغاز، وواجه الكيميائي.",
+        "en": "Endure the Scorched Badlands heat, infiltrate the Quarry Mine using stealth/bow around gas pockets, and defeat The Hazmat Foreman."
+      },
+      "introCinematic": "boss_reveal_breaker",
+      "radioOnStart": "radio_act3_quarry",
+      "miniBoss": "the_hazmat_foreman",
+      "objectives": [
+        {
+          "id": "a3_mine",
+          "type": "reach_poi",
+          "target": "quarry_mine",
+          "count": 1,
+          "label": {
+            "ar": "ادخل منجم ومصفاة الكبريت",
+            "en": "Enter the Quarry & Refinery"
+          }
+        },
+        {
+          "id": "a3_sulfur",
+          "type": "collect_resource",
+          "target": "gunpowder",
+          "count": 12,
+          "label": {
+            "ar": "اجمع 12 وحدة كبريت وبارود",
+            "en": "Collect 12 sulfur/gunpowder"
+          }
+        },
+        {
+          "id": "a3_foreman",
+          "type": "defeat_miniboss",
+          "target": "the_hazmat_foreman",
+          "count": 1,
+          "label": {
+            "ar": "فجّر خزان ظهر الكيميائي وتغلّب عليه",
+            "en": "Detonate The Hazmat Foreman's tank and defeat him"
+          }
+        },
+        {
+          "id": "a3_dossier",
+          "type": "read_note",
+          "target": "note_project_zero_04",
+          "count": 1,
+          "label": {
+            "ar": "استعد ملف المشروع صفر من مكتب المشرف",
+            "en": "Recover the Project Zero dossier"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 850,
+        "items": [
+          {
+            "id": "compound_bow",
+            "rarity": "epic",
+            "qty": 1
+          },
+          {
+            "id": "proximity_mine",
+            "qty": 3
+          }
+        ]
+      },
+      "nextAct": "act_4"
+    },
+    {
+      "id": "act_4",
+      "biome": "blighted_mire",
+      "poi": "quarantine_clinic",
+      "title": {
+        "ar": "الفصل 4: عنبر الظلال",
+        "en": "Act IV: Ward of Shadows"
+      },
+      "summary": {
+        "ar": "في ضباب المستنقعات الكثيف، استكشف مستشفى الحجر الصحي بالمصباح اليدوي، افتح الأقفال، أسكت المنادية، وأنقذ بيانات المصل.",
+        "en": "Navigate the Blighted Mire fog, explore the Quarantine Clinic with your flashlight, unlock the operating ward, silence The Siren, and save the serum data."
+      },
+      "introCinematic": "boss_reveal_stalker",
+      "radioOnStart": "radio_act4_clinic",
+      "miniBoss": "the_siren",
+      "objectives": [
+        {
+          "id": "a4_morgue",
+          "type": "loot_quest_item",
+          "target": "clinic_keycard",
+          "count": 1,
+          "label": {
+            "ar": "اعثر على بطاقة غرفة العمليات في المشرحة المظلمة",
+            "en": "Find the Operating Room keycard in the dark morgue"
+          }
+        },
+        {
+          "id": "a4_siren",
+          "type": "defeat_miniboss",
+          "target": "the_siren",
+          "count": 1,
+          "label": {
+            "ar": "أسكت المنادية (The Siren) قبل استدعاء الحشد",
+            "en": "Silence The Siren before she rallies the Stalkers"
+          }
+        },
+        {
+          "id": "a4_serum",
+          "type": "interact_terminal",
+          "target": "serum_server",
+          "count": 1,
+          "label": {
+            "ar": "حمّل بيانات المصل من خادم غرفة العمليات",
+            "en": "Download the serum research from the OR terminal"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 1150,
+        "items": [
+          {
+            "id": "katana",
+            "rarity": "epic",
+            "qty": 1
+          },
+          {
+            "id": "flame_jet",
+            "qty": 2
+          },
+          {
+            "id": "med_stim",
+            "qty": 4
+          }
+        ]
+      },
+      "nextAct": "act_5"
+    },
+    {
+      "id": "act_5",
+      "biome": "frostpeak_tundra",
+      "poi": "subterranean_bunker",
+      "title": {
+        "ar": "الفصل 5: الملجأ صفر",
+        "en": "Act V: Bunker Zero"
+      },
+      "summary": {
+        "ar": "شيّد خط دفاع Killbox في القمم الجليدية، شغّل محطات الطاقة الثلاث داخل الملجأ العسكري، وواجه العملاق القمّي (Apex Colossus) تحت القمر الدموي.",
+        "en": "Construct a Killbox defense on the Frostpeak Tundra, activate the 3 power nodes inside the Subterranean Bunker, and defeat the Apex Colossus under the Blood Moon."
+      },
+      "introCinematic": "boss_reveal_colossus",
+      "radioOnStart": "radio_act5_bunker",
+      "finalBoss": "apex_colossus",
+      "objectives": [
+        {
+          "id": "a5_killbox",
+          "type": "place_traps",
+          "target": "any_trap",
+          "count": 4,
+          "label": {
+            "ar": "انصب 4 فخاخ دفاعية على مدخل الملجأ",
+            "en": "Deploy 4 defense traps at the bunker choke point"
+          }
+        },
+        {
+          "id": "a5_nodes",
+          "type": "activate_power_nodes",
+          "target": "bunker_node",
+          "count": 3,
+          "label": {
+            "ar": "شغّل محطات الطاقة الثلاث (30 ثانية لكل محطة)",
+            "en": "Activate all 3 bunker power stations"
+          }
+        },
+        {
+          "id": "a5_boss",
+          "type": "defeat_boss",
+          "target": "apex_colossus",
+          "count": 1,
+          "label": {
+            "ar": "اهزم العملاق القمّي (Apex Colossus — Subject-00)",
+            "en": "Defeat the Apex Colossus (Subject-00)"
+          }
+        },
+        {
+          "id": "a5_choice",
+          "type": "dialogue_choice",
+          "target": "finale_decision",
+          "count": 1,
+          "label": {
+            "ar": "احسم مصير الملجأ صفر (تدمير نهائي أم إنقاذ البيانات)",
+            "en": "Decide the fate of Bunker Zero"
+          }
+        }
+      ],
+      "rewards": {
+        "xp": 2500,
+        "items": [
+          {
+            "id": "dmr_sniper",
+            "rarity": "legendary",
+            "qty": 1
+          }
+        ]
+      },
+      "endings": [
+        {
+          "id": "ending_purge",
+          "title": {
+            "ar": "نهاية التطهير: رماد الصفر",
+            "en": "Purge Ending: Ashes of Zero"
+          },
+          "cinematic": "act_finale_ending"
+        },
+        {
+          "id": "ending_cure",
+          "title": {
+            "ar": "نهاية الفجر: مصل البقاء",
+            "en": "Dawn Ending: Serum of Survival"
+          },
+          "cinematic": "act_finale_ending"
+        }
+      ]
+    }
+  ],
+  "sideContracts": [
+    {
+      "id": "side_rooftop_survivor",
+      "title": {
+        "ar": "عقد جانبي: نداء من السطح",
+        "en": "Side Contract: Rooftop Distress"
+      },
+      "biome": "ruined_urban",
+      "objective": {
+        "type": "clear_area",
+        "count": 8,
+        "label": {
+          "ar": "طهّر محيط المبنى وأنقذ المهندس طارق",
+          "en": "Clear 8 infected around the rooftop to rescue Tariq"
+        }
+      },
+      "reward": {
+        "xp": 300,
+        "discountPct": 15,
+        "items": [
+          {
+            "id": "auto_turret_9mm",
+            "qty": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "side_supply_intercept",
+      "title": {
+        "ar": "عقد جانبي: سباق الإسقاط الجوي",
+        "en": "Side Contract: Supply Drop Intercept"
+      },
+      "biome": "any",
+      "objective": {
+        "type": "open_supply_drop",
+        "count": 1,
+        "label": {
+          "ar": "افتح صندوق الإسقاط الجوي واصمد لطور الذروة (25 ثانية)",
+          "en": "Unlock an Airdrop crate and survive the 25s Peak wave"
+        }
+      },
+      "reward": {
+        "xp": 450,
+        "items": [
+          {
+            "id": "sledgehammer",
+            "rarity": "epic",
+            "qty": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "side_stalker_nest",
+      "title": {
+        "ar": "عقد جانبي: تطهير عش المتربصين",
+        "en": "Side Contract: Purge the Stalker Nest"
+      },
+      "biome": "blighted_mire",
+      "objective": {
+        "type": "kill_archetype",
+        "target": "stalker",
+        "count": 5,
+        "label": {
+          "ar": "اقضِ على 5 متربصين ليلاً باستخدام الضوء أو اللهب",
+          "en": "Eliminate 5 Stalkers at night"
+        }
+      },
+      "reward": {
+        "xp": 500,
+        "items": [
+          {
+            "id": "acoustic_decoy",
+            "qty": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "side_killbox_engineer",
+      "title": {
+        "ar": "عقد جانبي: مهندس الكيلبوكس",
+        "en": "Side Contract: Killbox Architect"
+      },
+      "biome": "any",
+      "objective": {
+        "type": "trap_kills",
+        "count": 15,
+        "label": {
+          "ar": "صفِّ 15 زومبي عبر الفخاخ الدفاعية",
+          "en": "Score 15 eliminations using voxel defense traps"
+        }
+      },
+      "reward": {
+        "xp": 400,
+        "items": [
+          {
+            "id": "blade_spinner",
+            "qty": 2
+          },
+          {
+            "id": "piston_launcher",
+            "qty": 1
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Voxel Fury: Survival FPS",
+  "description": "Next-gen true first-person 3D voxel open-world survival FPS featuring greedy-meshed biomes, Combat Fury hit-timing & perfect parry, Menace Gauge AI Director zombie hordes, killbox base defense traps, and AI-powered world & tactical tools.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
