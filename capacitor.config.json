@@ -1,0 +1,14 @@
+{
+  "appId": "com.voxelfury.nextgen",
+  "appName": "Voxel Fury",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0b1018",
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}
